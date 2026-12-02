@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | Security Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>CyberShield</h2>
+                <p>Smart Home Security</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#overview" class="nav-link active">Overview</a>
+            <a href="#activity" class="nav-link">Motion Activity</a>
+            <a href="#alerts" class="nav-link">AI Alerts</a>
+            <a href="#camera" class="nav-link">Camera Monitoring</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            <span>Security system</span>
+            <strong id="systemStatus">Checking</strong>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">SMART HOME PROTECTION</p>
+                <h1>Security Center</h1>
+                <p class="muted">Monitor motion events and system activity.</p>
+            </div>
+
+            <div class="header-buttons">
+                <button id="themeToggle" class="theme-button" type="button">
+                    ☀ Light mode
+                </button>
+                <button id="refreshBtn" class="refresh-button" type="button">
+                    Refresh data
+                </button>
+            </div>
+        </header>
+
+        <section id="overview">
+            <div class="section-heading">
+                <h2>System Overview</h2>
+                <span id="lastUpdated" class="muted">Waiting for data...</span>
+            </div>
+
+            <div class="metrics-grid">
+                <article class="metric-card">
+                    <p>Backend</p>
+                    <h3 id="backendMetric">Checking</h3>
+                    <span>Flask API</span>
+                </article>
+
+                <article class="metric-card">
+                    <p>Database</p>
+                    <h3 id="databaseMetric">Checking</h3>
+                    <span>Event storage</span>
+                </article>
+
+                <article class="metric-card">
+                    <p>Motion Events</p>
+                    <h3 id="eventCount">0</h3>
+                    <span>Total recorded events</span>
+                </article>
+
+                <article class="metric-card">
+                    <p>AI Model</p>
+                    <h3 id="aiMetric">Pending</h3>
+                    <span>Anomaly detection</span>
+                </article>
+            </div>
+
+            <div id="refreshMessage" class="message" role="status"></div>
+        </section>
+
+        <section id="activity" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">LIVE FEED</p>
+                    <h2>Motion Activity</h2>
+                </div>
+                <span class="live-label">
+                    <span class="status-dot"></span>
+                    API connected
+                </span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Event</th>
+                            <th>Location</th>
+                            <th>AI Result</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventList">
+                        <tr>
+                            <td colspan="4" class="empty-state">Loading events...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="alerts" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ANOMALY DETECTION</p>
+                    <h2>AI Threat Analysis</h2>
+                </div>
+                <span class="pending-badge">AI integration pending</span>
+            </div>
+
+            <p class="muted">
+                Motion events will appear here when the AI model is connected.
+                Until then, new events are marked as Pending.
+            </p>
+
+            <div id="alertList" class="alert-list">
+                <div class="empty-state">No AI alerts available.</div>
+            </div>
+        </section>
+
+        <section id="camera" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">VISUAL MONITORING</p>
+                    <h2>Camera Monitoring</h2>
+                </div>
+                <span class="pending-badge">Not connected</span>
+            </div>
+
+            <div class="camera-placeholder">
+                <div class="camera-symbol">◉</div>
+                <h3>Camera feed unavailable</h3>
+                <p>
+                    Camera monitoring will be enabled when a camera source
+                    is connected.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            CyberShield Smart Home Security · Student project prototype
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
